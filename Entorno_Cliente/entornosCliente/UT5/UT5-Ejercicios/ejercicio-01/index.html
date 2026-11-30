@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM-DOM children</title>
+  </head>
+  <body>
+    <div>Users:</div>
+    <ul>
+      <li>John</li>
+      <li>Pete</li>
+    </ul>
+    <script>
+      /*
+        a) Para cada una de las siguientes preguntas, da al menos una forma de cómo acceder a ellos:
+            * ¿El nodo <div> del DOM?
+            * ¿El nodo <ul> del DOM?
+            * El segundo <li> (con Pete)?
+        b) La pregunta de los hermanos
+            Si elem es un elemento cualquiera del DOM, responde razonadamente:
+            1.	¿Es cierto que elem.lastChild.nextSibling es siempre null?
+            2.	¿Es cierto que elem.children[0].previousSibling es siempre null?
+        */
+
+      // a) Recorreremos el DOM usando propiedades que solo cuentan elementos.
+      const div = document.body.firstElementChild;
+      const lista = div.nextElementSibling;
+      const segundoLi = lista.children[1]; // El índice 0 corresponde a John y el 1 a Pete.
+
+      console.log(div);
+      console.log(lista);
+      console.log(segundoLi);
+
+      // b.1) Si elem tiene hijos, su último nodo hijo no tiene ningún hermano después.
+      // Por eso nextSibling devuelve null. Si elem no tiene hijos, lastChild ya es null
+      // y al intentar leer su propiedad nextSibling se produce un error.
+      console.log(lista.lastChild.nextSibling); // null
+
+      // b.2) No siempre. children[0] es el primer elemento hijo, pero previousSibling
+      // también cuenta nodos de texto. En esta lista, el salto de línea y los espacios
+      // anteriores al primer <li> forman su nodo de texto hermano anterior.
+      console.log(lista.children[0].previousSibling); // #text
+    </script>
+  </body>
+</html>
