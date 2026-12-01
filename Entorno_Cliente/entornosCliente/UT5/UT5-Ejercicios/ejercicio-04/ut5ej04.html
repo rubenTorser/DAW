@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 4. Cuestiones sobre el DOM</title>
+</head>
+<body>
+  <button type="button" id="prueba">Prueba</button>
+  <p id="saludoLiteral"></p>
+  <p id="saludoConSalto"></p>
+  <div id="ejemploTexto"></div>
+  <ul id="Linux">
+    <li>Ubuntu</li>
+    <li>Mint</li>
+    <li>Debian</li>
+    <li>Red Hat</li>
+  </ul>
+
+  <script>
+    /*
+    Ejercicio 4. Cuestiones
+    a) nodeType y nodeName
+    Completa el siguiente código para que muestre en la consola el tipo de nodo:
+    const elemento = document.getElementById("prueba");
+
+    if (________ === 8) {
+      console.log("Comentario");
+    } else if (________ === 1) {
+      console.log("Elemento HTML");
+    }
+    CFGS Desarrollo de Aplicaciones Web
+    Desarrollo Web en Entorno Cliente
+    UT 5 – DOM – Ejercicios
+    Completa el siguiente código para que indique de qué etiqueta se trata:
+    const elemento = document.getElementById("prueba");
+    switch (________) {
+    case "INPUT":
+    console.log("Es un input");
+    break;
+    case "LABEL":
+    console.log("Es un label");
+    break;
+    case "BUTTON":
+    console.log("Es un button");
+    break;
+    }
+    elemento.textContent = "Hola" + "<br>";
+    b) textContent e innerHTML
+    1. Indica si la siguiente sentencia es correcta. Si no lo es, ¿qué modificación harías?
+    2. ¿Qué ocurre al ejecutar cada una de estas sentencias? ¿Cuál es peligrosa si el texto lo
+    escribe el usuario? ¿Por qué?
+    div.innerHTML   = '<img src="x" onerror="alert(1)">';
+    div.textContent = '<img src="x" onerror="alert(1)">';
+    c) Seleccionar texto
+    Si la variable elemento contiene el primer elemento de la lista, escribe el código necesario
+    para guardar en una variable la frase "Ubuntu es una distribución de Linux", partiendo de
+    elemento y usando propiedades del DOM.
+    <ul id="Linux">
+    <li>Ubuntu</li>
+    <li>Mint</li>
+    <li>Debian</li>
+    <li>Red Hat</li>
+    </ul>
+    */
+    // a) nodeType vale 8 para un comentario y 1 para un elemento.
+    let elemento = document.getElementById("prueba");
+    if (elemento.nodeType === 8) {
+      console.log("Comentario");
+    } else if (elemento.nodeType === 1) {
+      console.log("Elemento HTML");
+    }
+
+    // nodeName devuelve el nombre de la etiqueta HTML en mayúsculas.
+    switch (elemento.nodeName) {
+      case "INPUT":
+        console.log("Es un input");
+        break;
+      case "LABEL":
+        console.log("Es un label");
+        break;
+      case "BUTTON":
+        console.log("Es un button");
+        break;
+    }
+
+    // b.1) La sentencia es válida. textContent muestra literalmente Hola<br>.
+    document.getElementById("saludoLiteral").textContent = "Hola" + "<br>";
+    // Si queremos un salto de línea, innerHTML interpreta la etiqueta <br>.
+    document.getElementById("saludoConSalto").innerHTML = "Hola<br>";
+
+    // b.2) Con innerHTML se crearía una imagen. Si fallara la carga,
+    // se ejecutaría el código de onerror. Es peligroso si el usuario controla el HTML.
+    // Con textContent veremos la cadena completa como texto en la página.
+    const div = document.getElementById("ejemploTexto");
+    div.textContent = '<img src="x" onerror="alert(1)">';
+
+    // c) Leeremos el texto del primer li y el id de su lista padre.
+    elemento = document.getElementById("Linux").firstElementChild;
+    const frase = elemento.textContent + " es una distribución de " + elemento.parentElement.id;
+    console.log(frase);
+  </script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 access.log
 error.log
 httpd.pid
+/Entorno_Servidor/UniServerZ/core/mysql/data/
+/Entorno_Servidor/UniServerZ/tmp/
 
 # MemPalace per-project files (issue #185)
 mempalace.yaml

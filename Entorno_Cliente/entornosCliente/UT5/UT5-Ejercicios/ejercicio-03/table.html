@@ -48,22 +48,69 @@
 
       <input type="submit" value="Search!" />
     </form>
+
+    <p class="destacado">Primer párrafo destacado</p>
+    <p class="destacado">Segundo párrafo destacado</p>
+
+    <h1 id="id1" class="c2">Título</h1>
+    <div id="id2" class="c2">Coche</div>
+
     <script>
       /****
       ¿Cómo encontrar?…
           * La tabla con id="age-table".
-          * Todos los elementos labeldentro de la tabla (debería haber 3).
+          * Todos los elementos label dentro de la tabla (debería haber 3).
           * El primer td en la tabla (con la palabra "Edad").
           * El form con name="search".
           * El primer input en ese formulario.
           * El último input en ese formulario.
       ***/
-     const ageTable = document.getElementById("age-table");
+      const ageTable = document.getElementById("age-table");
       const labels = ageTable.querySelectorAll("label");
       const firstTd = ageTable.querySelector("td");
-      const searchForm = document.getElementsByName("search")[0];
-      const firstInput = searchForm.querySelector("input");
-      const lastInput = searchForm.querySelector("input:last-child");
+      const searchForm = document.querySelector('form[name="search"]');
+
+      // Recogeremos los inputs del formulario, incluido el que está dentro del label.
+      const inputs = searchForm.querySelectorAll("input");
+      const firstInput = inputs[0];
+      const lastInput = inputs[inputs.length - 1];
+
+      console.log(ageTable);
+      console.log(labels); // Los tres label de la tabla.
+      console.log(firstTd); // <td>Edad:</td>
+      console.log(searchForm);
+      console.log(firstInput); // El campo de búsqueda.
+      console.log(lastInput); // El botón de envío.
+
+      /*
+      b) Seleccionar un elemento
+      Escribe dos sentencias diferentes para seleccionar el primer elemento del documento HTML
+      que cumple el selector CSS p.destacado.
+      */
+      const primerDestacado = document.querySelector("p.destacado");
+      const primerDestacadoDeLaLista = document.querySelectorAll("p.destacado")[0];
+
+      console.log(primerDestacado);
+      console.log(primerDestacadoDeLaLista);
+
+      /*
+      c) Indicar la salida por consola
+      Indica qué mostraría la consola para cada expresión, después de ejecutar el siguiente código:
+      */
+      const x = document.getElementById("id1");
+      const y = document.getElementById("id4");
+      const z = document.querySelectorAll("#id2");
+      const t = document.querySelectorAll("div.c2");
+      const v = document.querySelectorAll("#id4");
+      const w = document.querySelectorAll("h3.c2");
+
+      console.log(x.outerHTML);    // a) <h1 id="id1" class="c2">Título</h1>
+      console.log(z[0].innerHTML); // b) Coche
+      console.log(y);              // c) null, porque no existe el id "id4".
+      console.log(v);              // d) NodeList vacía, porque querySelectorAll devuelve una lista.
+      console.log(t[0].innerHTML); // e) Coche
+      console.log(x.innerHTML);    // f) Título
+      console.log(w.length);       // g) 0, porque no hay ningún h3 con la clase c2.
     </script>
   </body>
 </html>
