@@ -1,0 +1,28 @@
+.caja {
+    box-sizing: border-box;
+    width: 620px;
+    max-width: 100%;
+    border: 6px double gray;
+    padding: 5px;
+    text-align: center;
+}
+
+.titulo {
+    font-size: 36px;
+    margin: 0 0 30px;
+}
+
+.caja fieldset,
+.caja pre,
+.caja ul {
+    text-align: left;
+}
+
+.caja fieldset {
+    margin-bottom: 15px;
+}
+
+.caja pre {
+    background-color: #f2f2f2;
+    padding: 10px;
+}
