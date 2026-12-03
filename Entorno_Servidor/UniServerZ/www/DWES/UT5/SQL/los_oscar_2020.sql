@@ -188,4 +188,38 @@ mysql> SELECT * FROM pelicula WHERE genero = 'drama';
 +---------------------------+--------+-----------+
 2 rows in set (0.00 sec)
 
+mysql> SELECT DISTINCT(nacionalidad) FROM actor;
++----------------+
+| nacionalidad   |
++----------------+
+| francés        |
+| española       |
+| estadounidense |
++----------------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT * FROM actor WHERE sexo='f';
++----------+----------------+-------------------+------+
+| id_actor | nacionalidad   | nombre_apellidos  | sexo |
++----------+----------------+-------------------+------+
+| 00001    | francés        | Jacqueline Bisset | f    |
+| 00003    | española       | Belén Rueda       | f    |
+| 00004    | estadounidense | Brad Pitt         | f    |
+| 00005    | estadounidense | Laura Dern        | f    |
++----------+----------------+-------------------+------+
+4 rows in set (0.01 sec)
+
+mysql> SELECT COUNT(i.id_actor), a.nombre_apellidos
+    -> FROM intervenir i
+    -> INNER JOIN actor a ON i.id_actor = a.id_actor
+    -> GROUP BY a.id_actor, a.nombre_apellidos;
++-------------------+------------------+
+| COUNT(i.id_actor) | nombre_apellidos |
++-------------------+------------------+
+|                 2 | Antonio Banderas |
+|                 1 | Brad Pitt        |
+|                 1 | Laura Dern       |
++-------------------+------------------+
+3 rows in set (0.00 sec)
+
 mysql>

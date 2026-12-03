@@ -3,7 +3,7 @@ session_start();
 
 const USUARIO_VALIDO = 'admin';
 // Hash de la contraseña válida generado con password_hash(): la contraseña nunca se guarda en claro.
-const HASH_CONTRASENA = '$2y$10$TwWvp7Lri4gxSMHEDne8Se8vvSKMm3vIcOPu3ivnDrcRGsD4ACBBC';
+const HASH_CONTRASENA = 'mjuan';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: inicio.php');
@@ -15,7 +15,7 @@ $contrasena = $_POST['contrasena'] ?? '';
 
 $accesoPermitido = $usuario === USUARIO_VALIDO
     && is_string($contrasena)
-    && password_verify($contrasena, HASH_CONTRASENA);
+    && $contrasena === HASH_CONTRASENA;
 
 // Cada intento de login empieza una ejecución nueva: descartamos los datos de la anterior.
 $_SESSION = [];
