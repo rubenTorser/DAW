@@ -150,6 +150,73 @@
           ubicacion: "Oficina J",
         },
       ];
+
+
+      /*********************************************************************
+      ************************CREACIÓN DE LA TABLA**************************
+      *********************************************************************/
+
+      let tabla = document.createElement('table');
+
+      tabla.setAttribute('border', '1');
+
+      document.body.append(tabla);
+
+      for(let i=0; i<equiposInformaticos.length; i++){
+
+          let tr=document.createElement('tr');
+
+          let valores=Object.values(equiposInformaticos[i]);
+
+          for(let j=0; j<valores.length; j++){
+
+              let td=document.createElement('td');
+
+              if(valores[j] instanceof Date){
+                  td.textContent = valores[j].toLocaleString("es-ES", {day: "numeric", month: "long", year: "numeric" });
+              }else{
+                  td.textContent = valores[j];
+              }
+              
+
+              tr.append(td);
+
+          }
+
+          tabla.append(tr);
+
+      }
+      /********************************************************************/
+
+
+
+
+
+
+      /*********************************************************************
+      ***********************CREACIÓN DE LA CABECERA************************
+      *********************************************************************/
+      let cabecera = document.createElement('tr');
+
+      tabla.prepend(cabecera);
+
+      let th=document.createElement('th');
+      th.textContent='TIPO';
+      cabecera.append(th);
+      th=document.createElement('th');
+      th.textContent='MODELO';
+      cabecera.append(th);
+      th=document.createElement('th');
+      th.textContent='FECHA DE COMPRA';
+      cabecera.append(th);
+      th=document.createElement('th');
+      th.textContent='FECHA FIN DE GARANTÍA';
+      cabecera.append(th);
+      th=document.createElement('th');
+      th.textContent='UBICACIÓN';
+      cabecera.append(th);
+      /********************************************************************/
+
     </script>
   </body>
 </html>
