@@ -6,42 +6,78 @@ $bd_contrasena = "root";
 $bd_nombre = "ciclos";
 $bd_puerto = "3307";
 
-$conexion = mysqli_connect($bd_host, $bd_usuario, $bd_contrasena, $bd_nombre, $bd_puerto);
+try{
 
-if(mysqli_connect_errno()){
-    echo "Fallo al conectar a MySQL: " . mysqli_connect_error();
-    exit();
-}
-else{
-    echo "Conexión establecida con éxito a la base de datos '$bd_nombre'";
+    $conexion = mysqli_connect($bd_host, $bd_usuario, $bd_contrasena, $bd_nombre, $bd_puerto);
 
-    if(mysqli_select_db($conexion, $bd_nombre)){
-        echo "<br>Base de datos '$bd_nombre' seleccionada correctamente.";
 
-        $query = "SELECT nombre, id_curso FROM alumno WHERE edad > 18";
+    if(!mysqli_connect_errno()){
+        echo "Conexión establecida con éxito a la base de datos '$bd_nombre'";
 
-        $resultado = mysqli_query($conexion, $query);
+        if(mysqli_select_db($conexion, $bd_nombre)){
+            echo "<br>Base de datos '$bd_nombre' seleccionada correctamente.";
 
-        echo "<br><br>";
+            $query = "SELECT nombre, id_curso FROM alumno WHERE edad > 18";
 
-        var_dump($resultado);
+            $resultado1 = mysqli_query($conexion, $query);
 
-        echo "<br><br>";
 
-        if($resultado){
-            echo "<br>Consulta ejecutada con éxito.";
-
-            while($fila = mysqli_fetch_assoc($resultado)){
-                echo "<br>Nombre: " . $fila['nombre'] . ", ID del curso: " . $fila['id_curso'];
+            if(mysqli_affected_rows($conexion) > 0)
+                {
+                    echo "<br>Resultados de la consulta con fetch_object:<br>";
+                    $fila=mysqli_fetch_object($resultado1);
+                    while($fila){
+                        echo $fila->nombre." - ".$fila->id_curso."<br>";
+                        $fila=mysqli_fetch_object($resultado1);
+                    }
+                }
+            else{
+                echo "<br>No se encontraron filas que cumplan con la condición.";
             }
-        }
-        else{
-            echo "<br>Error al ejecutar la consulta: " . mysqli_error($conexion);
+
+            mysqli_free_result($resultado1);
+
+
+            echo "<br><br>";
+
+
+            $resultado2 = mysqli_query($conexion, $query);
+
+            if($resultado2){
+                echo "<br>Consulta ejecutada con fetch_assoc.";
+
+                while($fila = mysqli_fetch_assoc($resultado2)){
+                    echo "<br>Nombre: " . $fila['nombre'] . ", ID del curso: " . $fila['id_curso'];
+                }
+            }
+            else{
+                echo "<br>Error al ejecutar la consulta: " . mysqli_error($conexion);
+            }
+
+            mysqli_free_result($resultado2);
+
+
+            echo "<br><br>";
+
+
+            $resultado3 = mysqli_query($conexion, $query);
+
+            if($resultado3){
+                echo "<br>Consulta ejecutada con fetch_array.";
+
+                while($fila = mysqli_fetch_array($resultado3)){
+                    echo "<br>Nombre: " . $fila[0] . ", ID del curso: " . $fila[1];
+                }
+            }
+            else{
+                echo "<br>Error al ejecutar la consulta: " . mysqli_error($conexion);
+            }
+            mysqli_free_result($resultado3);
         }
     }
-    else{
-        echo "<br>Error al seleccionar la base de datos '$bd_nombre': " . mysqli_error($conexion);
-    }
+
+} catch(mysqli_sql_exception $e){
+    echo "<br>Error al conectar a la base de datos: " . $e->getMessage();
 }
 
 ?>
