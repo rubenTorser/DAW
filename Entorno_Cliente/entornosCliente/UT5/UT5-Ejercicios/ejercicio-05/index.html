@@ -45,17 +45,37 @@
     </ul>
 
     <script>
-      /*****
-    Hay un árbol estructurado como ul/li anidado.
 
-    Escribe el código que para cada <li> muestra:
-      * ¿Cuál es el texto dentro de él (sin el subárbol)?
-      * El número de <li> anidados: todos los descendientes, incluidos los profundamente anidados.
+      /*
+      APARTADO A
+      */
+      const listaUL = document.body.children[0];
 
-    Después, añade al texto de cada <li> el número de sus <li> descendientes entre corchetes
-    (por ejemplo, "Animales [9]"). Si no tiene ninguno, no añadas nada.
-     *****/
-      // ... tu código...
+      for(let i=0; i < listaUL.children.length; i++) {
+
+        const li = listaUL.children[i];
+        const texto = li.firstChild.textContent.trim();
+        console.log(texto);
+
+      }
+
+      console.log("Número de li anidados: " + listaUL.getElementsByTagName("li").length);
+
+
+      /*
+      APARTADO B
+      */
+     for(let i=0; i < listaUL.children.length; i++) {
+     
+      let numLIs=listaUL.children[i].getElementsByTagName("li").length;
+
+      //if(numLIs>0){
+      listaUL.children[i].children[0].innerHTML += ` [${numLIs}]`;
+      //}
+
+    
+    }
+
     </script>
   </body>
 </html>
