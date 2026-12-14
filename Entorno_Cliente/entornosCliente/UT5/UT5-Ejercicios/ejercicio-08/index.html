@@ -34,6 +34,7 @@
         // getAttribute conserva las rutas relativas tal como aparecen en el HTML.
         const direccion = enlace.getAttribute("href");
         if (direccion.includes("://") && !direccion.startsWith("http://internal.com")) {
+          enlace.setAttribute("class", "externo");
           enlace.classList.add("externo");
         }
       }
