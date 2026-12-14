@@ -52,17 +52,39 @@
         <h2>Información de la página:</h2>
         <div id="info"></div>
     </div>
+    <script>
+        const parrafos = document.querySelectorAll("p");
+        const enlaces = document.querySelectorAll("a[href]");
+        const info = document.getElementById("info");
+
+        // La propiedad href incluye la barra final cuando la dirección solo contiene el dominio.
+        let enlacesPrueba = 0;
+        for (const enlace of enlaces) {
+            if (enlace.href === "http://prueba/") {
+                enlacesPrueba++;
+            }
+        }
+
+        // Los índices empiezan en 0. El penúltimo enlace tiene el índice length - 2.
+        const datos = [
+            "Número de párrafos: " + parrafos.length,
+            "Texto del segundo párrafo: " + parrafos[1].textContent.trim(),
+            "Número de enlaces: " + enlaces.length,
+            "Dirección del primer enlace: " + enlaces[0].getAttribute("href"),
+            "Dirección del penúltimo enlace: " + enlaces[enlaces.length - 2].getAttribute("href"),
+            "Enlaces que apuntan a http://prueba: " + enlacesPrueba,
+            "Enlaces del primer párrafo: " + parrafos[0].querySelectorAll("a[href]").length
+        ];
+
+        const lista = document.createElement("ol");
+        for (const dato of datos) {
+            const elemento = document.createElement("li");
+            elemento.textContent = dato;
+            lista.append(elemento);
+        }
+        info.append(lista);
+        document.title = "Análisis: " + enlaces.length + " enlaces";
+    </script>
 </body>
 
 </html>
-
-<script>
-
-    let parrafos = document.body.children[0].querySelectorAll("p");
-    for(let i=0; i<parrafos.length; i++){
-
-        
-
-    }
-
-</script>

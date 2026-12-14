@@ -28,7 +28,15 @@
       * Su href tiene ://
       * Pero no comienza con http://internal.com.
     *************/
-      // ...Tu código...
+      const enlaces = document.querySelectorAll("a[href]");
+
+      for (const enlace of enlaces) {
+        // getAttribute conserva las rutas relativas tal como aparecen en el HTML.
+        const direccion = enlace.getAttribute("href");
+        if (direccion.includes("://") && !direccion.startsWith("http://internal.com")) {
+          enlace.classList.add("externo");
+        }
+      }
     </script>
   </body>
 </html>

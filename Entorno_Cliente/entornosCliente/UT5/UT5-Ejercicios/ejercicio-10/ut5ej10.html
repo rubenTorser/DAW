@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,111 +9,119 @@
     <h1>Ejercicio 10</h1>
     <p>Este es el contenido del ejercicio 10.</p>
 
-</body>
-</html>
-<script>
-    /*
-    a) Una función que recibe dos números (número de filas y número de columnas), crea una 
-        tabla de ese tamaño con algún texto en cada celda y la añade al body. Devuelve el 
-        elemento de la tabla. 
-    */
-    function formarTabla(numeroFilas, numeroColumnas){
+    <script>
+        /*
+        a) Una función que recibe dos números (número de filas y número de columnas), crea una
+           tabla de ese tamaño con algún texto en cada celda y la añade al body. Devuelve el
+           elemento de la tabla.
+        */
+        function formarTabla(numeroFilas, numeroColumnas) {
+            const tabla = document.createElement('table');
+            tabla.setAttribute('border', '1');
+            const cuerpo = tabla.createTBody();
 
-        let table = document.createElement('table');
-        table.setAttribute('border', '1');
-        document.body.append(table);
-
-        for(let i = 0; i < numeroColumnas; i++){
-
-            let tr = document.createElement('tr');
-            //tr.textContent = `Fila ${i + 1}`;
-
-            table.append(tr);
-
-            for(let j = 0; j < numeroFilas; j++){
-
-                let td = document.createElement('td');
-                td.textContent = `${i + 1}, ${j + 1}`;
-
-                tr.append(td);
+            for (let i = 0; i < numeroFilas; i++) {
+                const fila = document.createElement('tr');
+                for (let j = 0; j < numeroColumnas; j++) {
+                    const celda = document.createElement('td');
+                    celda.textContent = `${i + 1}, ${j + 1}`;
+                    fila.append(celda);
+                }
+                cuerpo.append(fila);
             }
 
+            document.body.append(tabla);
+            return tabla;
         }
 
-        return table;
+        const tabla = formarTabla(3, 5);
 
-    }
-
-    let tabla=formarTabla(3, 5);
-
-    /*
-    b) Una función que recibe la tabla y su número de columnas, 
-        e inserta al principio de la tabla una fila con ese número de columnas. 
-    */
-    function insertarFila(tabla, numColumnas){
-
-        let fila = document.createElement('tr');
-
-        for(let i=0; i<numColumnas; i++){
-
-            let columna=document.createElement('td');
-
-            columna.textContent=`NEW ${i + 1}`;
-
-            fila.append(columna);
-
+        /*
+        b) Una función que recibe la tabla y su número de columnas,
+           e inserta al principio de la tabla una fila con ese número de columnas.
+        */
+        function insertarFila(tabla, numColumnas) {
+            const fila = document.createElement('tr');
+            for (let i = 0; i < numColumnas; i++) {
+                const columna = document.createElement('td');
+                columna.textContent = `NEW ${i + 1}`;
+                fila.append(columna);
+            }
+            tabla.tBodies[0].prepend(fila);
         }
 
-        tabla.prepend(fila);
+        insertarFila(tabla, 5);
 
-    }
+        /*
+        c) Una función que recibe la tabla e inserta antes de ella un título (h1, h2…) con un texto.
+        */
+        function insertarTitulo(tabla, texto) {
+            const titulo = document.createElement('h2');
+            titulo.textContent = texto;
+            tabla.before(titulo);
+        }
 
-    insertarFila(tabla, 3);
+        insertarTitulo(tabla, "TABLA GENERADA AUTOMÁTICAMENTE");
 
+        /*
+        d) Una función que recibe la tabla y un número de fila, y elimina esa fila.
+        */
+        function borrarFila(tabla, numFila) {
+            // Contaremos las filas desde 1. En tabla.rows, la primera tiene el índice 0.
+            const fila = tabla.rows[numFila - 1];
+            if (fila) {
+                fila.remove();
+            }
+        }
 
-    /*
-    c) Una función que recibe la tabla e inserta antes de ella un título (h1, h2…) con un texto.
-    */
+        borrarFila(tabla, 3);
 
-    function insertarTitulo(tabla, texto){
+        /*
+        e) Una función que recibe la tabla, crea otra igual y la coloca detrás de la que ya existe.
+        */
+        function clonarTabla(tabla) {
+            // Con true copiaremos también las filas, las celdas y su texto.
+            const tablaClonada = tabla.cloneNode(true);
+            tabla.after(tablaClonada);
+        }
 
-        let titulo = document.createElement('h1');
+        clonarTabla(tabla);
 
-        titulo.textContent=texto;
+        /*
+        f) Repite los apartados a), b) y c) utilizando el método insertAdjacentHTML.
+        */
+        function formarTablaHTML(numeroFilas, numeroColumnas) {
+            let html = '<table border="1"><tbody>';
+            for (let i = 0; i < numeroFilas; i++) {
+                html += '<tr>';
+                for (let j = 0; j < numeroColumnas; j++) {
+                    html += `<td>${i + 1}, ${j + 1}</td>`;
+                }
+                html += '</tr>';
+            }
+            html += '</tbody></table>';
 
-        tabla.before(titulo);
+            document.body.insertAdjacentHTML('beforeend', html);
+            return document.body.lastElementChild;
+        }
 
-    }
+        function insertarFilaHTML(tabla, numColumnas) {
+            let html = '<tr>';
+            for (let i = 0; i < numColumnas; i++) {
+                html += `<td>NEW ${i + 1}</td>`;
+            }
+            html += '</tr>';
+            tabla.tBodies[0].insertAdjacentHTML('afterbegin', html);
+        }
 
-    insertarTitulo(tabla, "TABLA GENERADA AUTOMÁTICAMENTE");
+        function insertarTituloHTML(tabla, texto) {
+            tabla.insertAdjacentHTML('beforebegin', '<h2></h2>');
+            tabla.previousElementSibling.textContent = texto;
+        }
 
-
-    /*
-    d) Una función que recibe la tabla y un número de fila, y elimina esa fila. 
-    */
-
-   function borrarFila(tabla, numFila){
-
-        let fila=tabla.children[numFila-1];
-
-        fila.remove();
-
-   }
-
-   borrarFila(tabla, 3);
-
-
-   /*
-   e) Una función que recibe la tabla, crea otra igual y la coloca detrás de la que ya existe. 
-   */
-
-    function clonarTabla(tabla){
-    
-          let tablaClonada=tabla.cloneNode(true);
-    
-          tabla.after(tablaClonada);
-    
-    }
-
-    clonarTabla(tabla);
-</script>   
+        const tablaHTML = formarTablaHTML(3, 5);
+        insertarFilaHTML(tablaHTML, 5);
+        insertarTituloHTML(tablaHTML, "Tabla creada con insertAdjacentHTML");
+    </script>
+</body>
+</html>

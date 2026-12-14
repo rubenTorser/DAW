@@ -18,4 +18,25 @@ const productos = [
   c) Pruébala en la consola: mostrarCategoria("fruta");
 */
 
-// Tu código
+// a) Guardaremos el id y la categoría de cada producto en su tarjeta.
+const contenedor = document.getElementById("tarjetas");
+
+for (const producto of productos) {
+  const tarjeta = document.createElement("div");
+  tarjeta.classList.add("tarjeta");
+  tarjeta.dataset.id = producto.id;
+  tarjeta.dataset.categoria = producto.categoria;
+  tarjeta.textContent = producto.nombre;
+  contenedor.append(tarjeta);
+}
+
+// b) Ocultaremos cada tarjeta cuya categoría sea distinta de la elegida.
+function mostrarCategoria(categoria) {
+  const tarjetas = contenedor.querySelectorAll(".tarjeta");
+  for (const tarjeta of tarjetas) {
+    tarjeta.hidden = tarjeta.dataset.categoria !== categoria;
+  }
+}
+
+// c) Veremos Manzana, Plátano y Naranja. Desde la consola podremos cambiar la categoría.
+mostrarCategoria("fruta");
