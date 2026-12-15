@@ -25,6 +25,6 @@ for(let i=0; i<campos.length; i++){
       input.setAttribute("required", "true");
   }
   p.append(input);
-  botonFormulario.before(p);
+  //botonFormulario.before(p);
 
 }

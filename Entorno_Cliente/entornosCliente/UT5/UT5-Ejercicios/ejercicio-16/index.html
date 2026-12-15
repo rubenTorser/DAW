@@ -23,5 +23,27 @@
 </table>
 
 <script>
-  // ... tu código ...
+
+  let tabla=document.body.querySelector("tbody");
+
+  let filas= tabla.rows;
+
+  let filasArr = Array.from(filas);
+
+  filasArr.sort(function(fila1, fila2) {
+    
+    celda1=fila1.cells[0];
+    celda2=fila2.cells[0];
+
+    return celda1.textContent.localeCompare(celda2.textContent);
+
+  });
+  tabla.append(...filasArr);
+
+  // for(fila of filasArr){
+
+  //   tabla.append(fila);
+
+  //}
+
 </script>

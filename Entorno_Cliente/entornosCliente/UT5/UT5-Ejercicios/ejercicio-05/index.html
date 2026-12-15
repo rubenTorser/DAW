@@ -49,22 +49,30 @@
       /*
       APARTADO A
       */
-      const listaUL = document.body.children[0];
+      const listaUL = document.querySelectorAll("li");
 
-      for(let i=0; i < listaUL.children.length; i++) {
+      for(let i=0; i < listaUL.length; i++) {
 
-        const li = listaUL.children[i];
-        const texto = li.firstChild.textContent.trim();
-        console.log(texto);
+        const li = listaUL[i].childNodes[0].textContent.trim();
+
+        let long= listaUL[i].childNodes.length
+
+        if(long > 1){
+
+          long = listaUL[i].childNodes[1].querySelectorAll("li").length;
+
+          listaUL[i].childNodes[0].textContent +=` [${long}]`; 
+
+        }
 
       }
 
-      console.log("Número de li anidados: " + listaUL.getElementsByTagName("li").length);
 
 
-      /*
-      APARTADO B
-      */
+      /*console.log("Número de li anidados: " + listaUL.getElementsByTagName("li").length);
+
+
+    
      for(let i=0; i < listaUL.children.length; i++) {
      
       let numLIs=listaUL.children[i].getElementsByTagName("li").length;
@@ -74,7 +82,7 @@
       //}
 
     
-    }
+    }*/
 
     </script>
   </body>
