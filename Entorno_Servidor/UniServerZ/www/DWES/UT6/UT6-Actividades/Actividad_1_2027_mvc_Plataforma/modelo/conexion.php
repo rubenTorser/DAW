@@ -16,7 +16,7 @@ catch (Exception $e)
 
 public function __construct($host,$usuario,$clave,$bd)
 {
-   $this->conexion=new mysqli($host,$usuario,$clave,$bd);
+   $this->conexion=new PDO("mysql:host=$host:3307;dbname=$bd", $usuario, $clave);
 }
 
 public function __get($atributo)

@@ -9,5 +9,5 @@ $edad=(int)htmlspecialchars($_POST['edad']);
 $id_curso=(int)htmlspecialchars($_POST['codigo']);
 $_SESSION['salida']=$alumno->consultarDatos($conexion->conexion,$edad,$id_curso);
 header ('location:../vista/resultados.php');
-mysqli_close($conexion);
+$conexion=null;
 ?> 
