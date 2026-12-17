@@ -29,10 +29,12 @@ public function Eliminar ($conexion, $codigo):string
 	$consulta='DELETE FROM alumno WHERE id_al=?';
 	$preparada=$conexion->prepare($consulta);
 	$preparada->execute(array($codigo));
-	if ($preparada->rowCount() > 0)
-		{
-			$salida= "Eliminación realizada";		
-		}
+	if ($preparada->rowCount() > 0){
+		$salida= "Eliminación realizada";		
+	}
+	else{
+		$salida= "No se ha podido eliminar el alumno";
+	}
 		
 	$preparada->closeCursor();
 	return ($salida);
@@ -49,7 +51,7 @@ public function Actualizar ($conexion,$nom_nuevo,$nom_viejo):string
 			$salida= "Actualización realizada";		
 		}
 		else{
-
+			$salida= "No se ha podido actualizar el alumno";
 		}
 		
 	$preparada=null;
@@ -62,10 +64,12 @@ public function Insertar ($conexion,$id_al,$nombre,$edad,$id_curso):string
 	$consulta='INSERT INTO alumno VALUES (?,?,?,?)';
 	$preparada=$conexion->prepare($consulta);
 	$preparada->execute(array($id_al,$nombre,$edad,$id_curso));
-	if ($preparada->rowCount() > 0)
-		{
-			$salida= "Inserción realizada";		
-		}
+	if ($preparada->rowCount() > 0){
+		$salida= "Inserción realizada";		
+	}
+	else{
+		$salida= "No se ha podido insertar el alumno";
+	}
 	$preparada=null;
 	return ($salida);
 }

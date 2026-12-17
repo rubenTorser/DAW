@@ -6,7 +6,8 @@
     <title>Document</title>
 </head>
 <body>
-    <H1> ACTIVIDAD 1. extensión mysqli procedimiental. ¡¡¡Toca mejorar el CRUD!!!.</H1>
+    <H1> ACTIVIDAD 1.</H1>
+    <h2>CRUD DE ALUMNOS</h2>
     <table>
         <tr>
             <td>
@@ -29,13 +30,40 @@
                 <input type="submit" name="CONSULTAR" value="CONSULTAR">
                 </form>    
             </td>
+        </tr>
+    </table>
+
+    <h2>CRUD DE CURSOS</h2>
+    <table>
+        <tr>
             <td>
-                <form action="./Finalizar.html" method="post">
-                <input type="submit" name="FINALIZAR" value="FINALIZAR">
+                <form action="./formularioInsertarCurso.html" method="post">
+                <input type="submit" name="INSERTAR" value="INSERTAR">
                 </form>    
             </td>
-          
+            <td>
+                <form action="./formularioEliminarCurso.html" method="post">
+                <input type="submit" name="ELIMINAR" value="ELIMINAR">
+                </form>    
+            </td>
+            <td>
+                <form action="./formularioActualizarCurso.html" method="post">
+                <input type="submit" name="ACTUALIZAR" value="ACTUALIZAR">
+                </form>    
+            </td>
+            <td>
+                <form action="../controlador/consultarCursos.php" method="post">
+                <input type="submit" name="CONSULTAR" value="CONSULTAR">
+                </form>    
+            </td>
         </tr>
-    </table></td>
+    </table>
+
+    <br><br>
+
+    <form action="./Finalizar.html" method="post" align="center">
+        <input type="submit" name="FINALIZAR" value="FINALIZAR">
+    </form>
+
 </body>
 </html>

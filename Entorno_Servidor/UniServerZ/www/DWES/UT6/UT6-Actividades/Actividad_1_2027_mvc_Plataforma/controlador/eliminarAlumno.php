@@ -8,5 +8,5 @@ $alumno= new Alumno();
 $id_al=(int)htmlspecialchars($_POST['id_al']);
 $_SESSION['salida']=$alumno->Eliminar($conexion->conexion,$id_al);
 header ('location:../vista/resultados.php');
-mysqli_close($conexion);
+$conexion=null;
 ?> 

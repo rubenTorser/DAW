@@ -10,3 +10,4 @@ $nombre_nuevo=htmlspecialchars($_POST['nom_nu']);
 $_SESSION['salida']=$alumno->Actualizar($conexion->conexion,$nombre_nuevo,$nombre_actual);
 header ('location:../vista/resultados.php');
 $conexion=null; 
+?>

@@ -12,6 +12,6 @@ $id_curso=(int)htmlspecialchars($_POST['codigo']);
 echo $id_al ." ".$nombre ." ".$edad." ".$id_curso;
 $_SESSION['salida']=$alumno->Insertar($conexion->conexion,$id_al,$nombre,$edad,$id_curso);
 header ('location:../vista/resultados.php');
-mysqli_close($conexion);
+$conexion=null;
 ?>
 
