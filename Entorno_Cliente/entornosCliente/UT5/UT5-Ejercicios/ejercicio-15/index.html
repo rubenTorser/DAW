@@ -58,7 +58,16 @@
     };
 
     function createTree(container, data) {
-      /* tu código */
+      const ulPadre = document.createElement('ul');
+      for (let key in data) {
+        const li = document.createElement('li');
+        li.textContent = key;
+        if (Object.keys(data[key]).length > 0) {
+          createTree(li, data[key]);
+        }
+        ulPadre.appendChild(li);
+      }
+      container.appendChild(ulPadre);
     }
 
     createTree(document.getElementById('tree'), data);
