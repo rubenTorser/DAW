@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 2 - Peliculas</title>
+</head>
+<body>
+    <form action="controlador/controlador.php" method="post">
+    <table border="1" cellpadding="10">
+        <tr>
+            <td>
+                Elige una consulta: <br><br><br>
+
+                <select name="consulta" id="consulta">
+                    <option value="drama" name="drama">Películas dramáticas</option>
+                    <option value="actrices" name="actrices">Nombre actrices</option>
+                    <option value="nacionalidad" name="nacionalidad">Actores de una determinada nacionalidad</option>
+                    <option value="peliculas_actor" name="peliculas_actor">Películas en las que interviene un actor</option>
+                </select>
+            </td>
+            <td>
+                <input type="submit" value="Continuar">
+            </td>
+        </tr>
+    </table>
+    </form>
+</body>
+</html>
